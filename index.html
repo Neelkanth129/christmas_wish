@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas — Neelkanth Soni</title>
+  <style>
+    :root {
+      --bg-dark: #07131f;
+      --bg-card: #10263a;
+      --gold: #f5c542;
+      --cream: #fff8eb;
+      --crimson: #c93b3b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #173b56, var(--bg-dark));
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      padding: 24px;
+    }
+    .card {
+      width: min(560px, 100%);
+      background: rgba(16, 38, 58, 0.92);
+      border: 1px solid rgba(245, 197, 66, 0.45);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    h1 {
+      color: var(--gold);
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      margin-bottom: 14px;
+    }
+    p {
+      line-height: 1.7;
+      font-size: 1.08rem;
+      margin-bottom: 22px;
+    }
+    .sender {
+      color: var(--gold);
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    button {
+      background: var(--crimson);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.1); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div style="font-size: 3rem; margin-bottom: 10px;">🎄</div>
+    <h1>Merry Christmas</h1>
+    <p>
+      Wishing you and your family warmth, peace, laughter, and bright new beginnings
+      this holiday season. May every day ahead bring good health and joy.
+    </p>
+    <div class="sender">With warm wishes, Neelkanth Soni</div>
+    <button id="playBtn" type="button">Play Jingle Bells</button>
+  </main>
+
+  <script>
+    const melody = [
+      [659.25, 0.25], [659.25, 0.25], [659.25, 0.5],
+      [659.25, 0.25], [659.25, 0.25], [659.25, 0.5],
+      [659.25, 0.25], [783.99, 0.25], [523.25, 0.35], [587.33, 0.2], [659.25, 0.7]
+    ];
+    let audioCtx = null;
+
+    document.getElementById("playBtn").addEventListener("click", () => {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      let time = audioCtx.currentTime;
+      for (const [freq, dur] of melody) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.08, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(time);
+        osc.stop(time + dur);
+        time += dur + 0.04;
+      }
+    });
+  </script>
+</body>
+</html>
